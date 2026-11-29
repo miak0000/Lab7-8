@@ -80,11 +80,41 @@ tourList.addEventListener("click", event => {
   savedCount.textContent = savedIds.length;
 });
 
-
-
 // PART D: FILTER AND SEARCH
 // - Two state variables: activeCategory and query.
+let activeCategory = "All";
+let query = "";
+const count = document.querySelector("#count");
+
 // - One update() function: filter the items, draw them, update #count.
+function renderItems(list) {
+  if (list.length === 0) {
+    tourList.innerHTML = "<p>No items match your search.</p>";
+  } else {
+    tourList.innerHTML = list.map(cardHTML).join("");
+  }
+  count.textContent = `Showing ${list.length} of ${items.length} items`;
+}
+
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category;
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle("is-active", isActive);
+      b.setAttribute("aria-pressed", isActive);
+    });
+    update();
+  });
+});
+
 // - #searchBox (input event) sets query. Ignore capital letters.
+const searchBox = document.querySelector("#searchBox");
+searchBox.addEventListener("input", event => {
+  query = event.target.value.trim().toLowerCase();
+  update();
+});
+
 // - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
+update();

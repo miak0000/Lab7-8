@@ -45,7 +45,7 @@ for (const place of places) {
 const menu = [
   {title: "Latte", category: "Drinks", price: 4},
   {title: "Muffin", category: "Snakes", price: 3},
-  {title: "Chicken burrito", category: "Meals", price: 15},
+  {title: "Chicken Burrito Bowl", category: "Meals", price: 15},
   {title: "Water", category: "Drinks", price: 2},
 ];
 for (const items of menu) {
