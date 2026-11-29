@@ -19,11 +19,12 @@ function showError(input, message) {
   input.classList.add("is-invalid");
   document.querySelector(`#${input.id}Feedback`).textContent = message;
 }
+// Remove the error message and the invalid style from a field.
 function clearError(input) {
   input.classList.remove("is-invalid");
   document.querySelector(`#${input.id}Feedback`).textContent = "";
 }
-// - Move focus to the first invalid field.
+// Check one field. Returns true if it is fine, false if an error was shown.
 function checkField(input) {
   clearError(input);
   const text = messages[input.id];
@@ -45,7 +46,7 @@ function checkField(input) {
   return true;
 }
 
-// - Clear errors as the visitor corrects a field (input event).
+// - On submit: preventDefault, check every required field.
 form.addEventListener("submit", event => {
   event.preventDefault();
   let allGood = true;
@@ -67,6 +68,8 @@ const firstName = document.querySelector("#firstName");
   confirmBox.classList.remove("d-none");
   form.reset();
 });
+
+// - Clear errors as the visitor corrects a field (input event).
 form.addEventListener("input", event => {
   if (event.target.classList.contains("is-invalid")) {
     checkField(event.target);
