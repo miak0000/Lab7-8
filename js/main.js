@@ -48,14 +48,15 @@ function priceLabel(price) {
 //   It shows title, category, priceLabel(price) and a Save button with
 //   class "save-btn", a data-id, and aria-pressed="false".
 function cardHTML(item) {
+  const isSaved = savedIds.includes(item.id);
   return `
     <div class="col-12 md:col-6 lg:col-4">
       <div class="card h-100">
         <div class="card-body d-flex flex-column">
           <h3 class="card-title">${item.title}</h3>
           <p>${item.category} · ${priceLabel(item.price)}</p>
-          <button type="button" class="btn-solid theme-primary mt-auto save-btn"
-            data-id="${item.id}" aria-pressed="false">Save</button>
+          <button type="button" class="btn-solid theme-primary mt-auto save-btn${isSaved ? " is-saved" : ""}"
+            data-id="${item.id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>
         </div>
       </div>
     </div>`;
@@ -94,6 +95,14 @@ function renderItems(list) {
     tourList.innerHTML = list.map(cardHTML).join("");
   }
   count.textContent = `Showing ${list.length} of ${items.length} items`;
+}
+
+function update() {
+  const shown = items.filter(item =>
+    (activeCategory === "All" || item.category === activeCategory) &&
+    item.title.toLowerCase().includes(query)
+  );
+  renderItems(shown);
 }
 
 // - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
