@@ -19,11 +19,27 @@ let visits = 0;
 visits = visits + 1;
 show(`Hello, ${myName} from ${myCity}. Visits: ${visits}.`);
 
-// Task 2: Function and if (ticketLabel)
 
+// Task 2: Function and if (ticketLabel)
+function ticketLabel(age){
+  if (age < 12) {
+    return "Child";
+  } else if (age < 65){
+    return "Adult";
+  }
+    return "Senior";
+}
+show('Age 8: ${ticketLabel(8)}');
+show('Age 30: ${ticketLabel(30)}');
+show('Age 70: ${ticketLabel(70)}');
 
 // Task 3: Array of places
-
+const places = ["UTMLibrary", "DH", "IB", "MN", "CCT"];
+show(`Number of places: ${places.length}`);
+show(`Last place: ${places[places.length - 1]}`);
+for (const place of places) {
+  show(`Place: ${place}`);
+}
 
 // Task 4: Array of objects
 
