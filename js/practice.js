@@ -13,6 +13,11 @@ function show(text) {
 show("Warm-up page is working");
 
 // Task 1: Variables
+const myName = "Mia";
+const myCity = "Toronto";
+let visits = 0;
+visits = visits + 1;
+show(`Hello, ${myName} from ${myCity}. Visits: ${visits}.`);
 
 
 // Task 2: Function and if (ticketLabel)
