@@ -17,7 +17,7 @@ const myName = "Mia";
 const myCity = "Toronto";
 let visits = 0;
 visits = visits + 1;
-show('Hello, ${myName} from ${myCity}. Visits: ${visits}.');
+show(`Hello, ${myName} from ${myCity}. Visits: ${visits}.`);
 
 
 // Task 2: Function and if (ticketLabel)
@@ -29,35 +29,35 @@ function ticketLabel(age){
   }
     return "Senior";
 }
-show('Age 8: ${ticketLabel(8)}');
-show('Age 30: ${ticketLabel(30)}');
-show('Age 70: ${ticketLabel(70)}');
+show(`Age 8: ${ticketLabel(8)}`);
+show(`Age 30: ${ticketLabel(30)}`);
+show(`Age 70: ${ticketLabel(70)}`);
 
 // Task 3: Array of places
 const places = ["UTMLibrary", "DH", "IB", "MN", "CCT"];
-show('Number of places: ${places.length}');
-show('Last place: ${places[places.length - 1]}');
+show(`Number of places: ${places.length}`);
+show(`Last place: ${places[places.length - 1]}`);
 for (const place of places) {
-  show('Place: ${place}');
+  show(`Place: ${place}`);
 }
 
 // Task 4: Array of objects
 const menu = [
-  {title: "Latte", category: "Drinks", price: 4},
-  {title: "Muffin", category: "Snakes", price: 3},
-  {title: "Chicken Burrito Bowl", category: "Meals", price: 15},
-  {title: "Water", category: "Drinks", price: 2},
+  { title: "Latte", category: "Drinks", price: 4 },
+  { title: "Muffin", category: "Snakes", price: 3 },
+  { title: "Chicken Burrito Bowl", category: "Meals", price: 15 },
+  { title: "Tap Water", category: "Drinks", price: 0 },
 ];
-for (const items of menu) {
-  show('${item.title}: $${item.price}');
+for (const item of menu) {
+  show(`${item.title}: $${item.price}`);
 }
 
 // Task 5: Function with a loop (totalPrice)
 function totalPrice(items) {
   let total = 0;
-  for (const item of list) {
+  for (const item of items) {
     total = total + item.price;
   }
     return total;
 }
-show('Total price: $${totalPrice(menu)}');
+show(`Total price: $${totalPrice(menu)}`);
